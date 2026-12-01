@@ -1,0 +1,15 @@
+/* SPACE workspace settings: format and fix Python with Ruff on save, run tests with pytest, highlight HTML as Jinja templates*/
+
+{
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit",
+            "source.fixAll": "explicit"
+        }  
+    },
+    "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": ["tests/unit"],
+    "files.associations": { "*.html": "jinja-html" }
+}

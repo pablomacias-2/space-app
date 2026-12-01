@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Google Cloud Service account keys (NEVER COMMIT!)
+*.json.key
+*-key.json
+
+# Firebase emulator log files
+firebase-debug.log
+firestore-debug.log
