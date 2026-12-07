@@ -1,13 +1,21 @@
-"""Single source of the current time, so tests can mock it."""
+"""SPACE: Study, Planning, Assessment, Comprehension, and Execution."""
 
-from datetime import UTC, date, datetime
+from flask import Flask, render_template
 
-
-# Current time, timezone-aware, in UTC
-def now() -> datetime:
-    return datetime.now(UTC)
+from space.config import Config, load_config
+from space.health import health_bp
 
 
-# Current UTC date
-def today() -> date:
-    return now().date()
+def create_app(config: Config | None = None) -> Flask:
+    """Build the Flask app. Tests pass their own Config and productions loads from env."""
+    app = Flask(__name__)
+    cfg = config or load_config()
+    app.config.update(cfg.as_flask_dict())
+
+    app.register_blueprint(health_bp)
+
+    @app.get("/")
+    def index():
+        return render_template("index.html")
+
+    return app
