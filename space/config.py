@@ -33,7 +33,7 @@ class Config:
 def load_config(env: Mapping[str, str] | None = None) -> Config:
     """Build a Config from environment variables (or a given mapping, for tests)."""
     env = os.environ if env is None else env
-    app_env = env.get("APP_ENV", "devolopment")
+    app_env = env.get("APP_ENV", "development")
     secret_key = env.get("SECRET_KEY", "")
 
     if app_env == "production" and not secret_key:
