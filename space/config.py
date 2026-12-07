@@ -22,7 +22,7 @@ class Config:
         return {
             "APP_ENV": self.app_env,
             "SECRET_KEY": self.secret_key,
-            "FIREBASE_Project_ID": self.firebase_project_id,
+            "FIREBASE_PROJECT_ID": self.firebase_project_id,
             "TESTING": self.testing,
             "SESSION_COOKIE_HTTPONLY": True,
             "SESSION_COOKIE_SAMESITE": "Lax",
