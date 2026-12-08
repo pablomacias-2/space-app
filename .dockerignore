@@ -1,0 +1,14 @@
+# Keep out of the Docker build
+.venv
+.git
+.github
+.vscode
+tests
+__pycache__
+.pytest_cache
+.coverage
+coverage.xml
+htmlcov
+*.log
+*.json.key
+*-key.json

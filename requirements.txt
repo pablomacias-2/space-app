@@ -1,4 +1,4 @@
-"""Packages the app needs to run, installed on Docker and on Cloud Run"""
+# Packages the app needs to run, installed on Docker and on Cloud Run
 flask==3.1.*
 gunicorn==23.*
 firebase-admin==6.*
