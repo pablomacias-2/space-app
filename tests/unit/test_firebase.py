@@ -39,9 +39,7 @@ def test_emulator_uses_anonymous_credentials(monkeypatch):
     modules, fs, anon = _fake_google_modules()
     with patch.dict(sys.modules, modules):
         db = firebase.get_db("demo-space")
-    fs.Client.assert_called_once_with(
-        project="demo-space", credentials=anon.return_value
-    )
+    fs.Client.assert_called_once_with(project="demo-space", credentials=anon.return_value)
     assert db is fs.Client.return_value
 
 
@@ -52,9 +50,7 @@ def test_production_initializes_firebase_admin(monkeypatch):
     with patch.dict(sys.modules, modules):
         db = firebase.get_db("space-prod")
     admin.initialize_app.assert_called_once_with(options={"projectId": "space-prod"})
-    admin.firestore.client.assert_called_once_with(
-        app=admin.initialize_app.return_value
-    )
+    admin.firestore.client.assert_called_once_with(app=admin.initialize_app.return_value)
     assert db is admin.firestore.client.return_value
 
 
