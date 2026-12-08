@@ -11,5 +11,15 @@
     },
     "python.testing.pytestEnabled": true,
     "python.testing.pytestArgs": ["tests/unit"],
-    "files.associations": { "*.html": "jinja-html" }
+    "files.associations": { "*.html": "jinja-html" },
+
+    // Hide generated files from the Explorer
+    "files.exclude": {
+        "**/__pychache__": true,
+        ".pytest_cache": true,
+        ".ruff_cache": true,
+        ".coverage": true,
+        "htmlcov": true,
+        "*.log": true,
+    }
 }
