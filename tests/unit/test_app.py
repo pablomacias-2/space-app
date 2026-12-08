@@ -16,7 +16,6 @@ def test_healthz_reports_version_from_env(client, monkeypatch):
     assert client.get("/healthz").get_json()["version"] == "abc123"
 
 
-# Todo: fails unitl space/template/index.html has content (home page must contain "SPACE")
 def test_index_renders(client):
     resp = client.get("/")
     assert resp.status_code == 200
