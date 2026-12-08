@@ -48,7 +48,7 @@ jobs:
               run: pytest tests/unit --cov --cov-report=term-missing --cov-report=xml --cov-report=html --cov-fail-under=75
             - name: Save coverage reports
               if: always()
-              uses: actions/upload-artifact@v5
+              uses: actions/upload-artifact@v6
               with:
                 name: coverage
                 path: |
