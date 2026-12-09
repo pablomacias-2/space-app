@@ -311,3 +311,7 @@ input:focus-visible, button:focus-visible, a:focus-visible {
   .auth-card h2 { font-size: 30px; }
   .auth-legal { margin-top: 24px; }
 }
+
+/* Home page sign-out button */
+.home { text-align: center; padding: 3rem 1rem; }
+.signout-form { max-width: 12rem; margin: 1.5rem auto 0; }
