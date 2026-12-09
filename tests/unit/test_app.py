@@ -5,15 +5,15 @@ from unittest.mock import patch
 from space import create_app
 
 
-def test_healthz_returns_ok(client):
-    resp = client.get("/healthz")
+def test_health_returns_ok(client):
+    resp = client.get("/health")
     assert resp.status_code == 200
     assert resp.get_json()["status"] == "ok"
 
 
-def test_healthz_reports_version_from_env(client, monkeypatch):
+def test_health_reports_version_from_env(client, monkeypatch):
     monkeypatch.setenv("APP_VERSION", "abc123")
-    assert client.get("/healthz").get_json()["version"] == "abc123"
+    assert client.get("/health").get_json()["version"] == "abc123"
 
 
 def test_index_renders(client):
