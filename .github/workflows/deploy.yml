@@ -36,7 +36,7 @@ jobs:
             # Build the image and push it to Artifact Registry
             - name: Build and push image
               run: |
-                gcloud auth configure-docker "$Region-docker.pkg.dev" --quiet
+                gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
                 docker build -t "$IMAGE" .
                 docker push "$IMAGE"
             
