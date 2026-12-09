@@ -6,8 +6,13 @@ import pytest
 
 
 def pytest_configure(config):
-    if not os.environ.get("FIRESTORE_EMULATOR_HOST"):
+    missing = [
+        name
+        for name in ("FIRESTORE_EMULATOR_HOST", "FIREBASE_AUTH_EMULATOR_HOST")
+        if not os.environ.get(name)
+    ]
+    if missing:
         raise pytest.UsageError(
-            "FIRESTORE_EMULATOR_HOST IS NOT SET RUN INTEGRATION TEST THROUGH "
+            f"{', '.join(missing)} not set. Run integration tests through "
             '`firebase emulators: exec --project demo-space "pytest tests/integration"`.'
         )
