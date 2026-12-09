@@ -48,7 +48,7 @@ jobs:
                     --region "$REGION" \
                     --service-account "space-runtime@$PROJECT.iam.gserviceaccount.com" \
                     --allow-unauthenticated \
-                    --set-env-vars "APP_ENV=production,GOOGLE_CLOUD_PROJECT=$PROJECT,APP_VERSION=${{ github.event.workflow_run.head_sha }},SECRET_KEY=${{ secrets.FLASK_SECRET_KEY }}"
+                    --set-env-vars "APP_ENV=production,GOOGLE_CLOUD_PROJECT=$PROJECT,APP_VERSION=${{ github.event.workflow_run.head_sha }},SECRET_KEY=${{ secrets.FLASK_SECRET_KEY }},FIREBASE_API_KEY=${{ vars.FIREBASE_API_KEY }}"
 
             # Make sure the live app answers
             - name: Check /health on the live URL
