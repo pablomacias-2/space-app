@@ -42,7 +42,13 @@ def login_required(view):
 
 @auth_bp.get("/signin")
 def signin():
-    return render_template("signin.html")
+    if "uid" in session:
+        return redirect(url_for("index"))
+    return render_template(
+        "signin.html",
+        firebase_config=current_app.config["FIREBASE_WEB_CONFIG"],
+        auth_emulator_host=current_app.config["AUTH_EMULATOR_HOST"],
+    )
 
 
 @auth_bp.post("/session")
@@ -64,6 +70,7 @@ def create_session():
     get_or_create_profile(get_db(project_id), uid, email)
 
     session.clear()
+    session.permanent = bool(data.get("remember"))
     session["uid"] = uid
     session["email"] = email
     return jsonify(redirect=url_for("index"))

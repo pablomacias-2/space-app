@@ -1,4 +1,4 @@
-{# Sign-in page, built from the Figma frame "SPACE · Returning user sign in". signin.js (Step 4) makes the form work. #}
+{# Sign-in page, built from the Figma frame "SPACE · Returning user sign in". signin.js makes the form work. #}
 {% extends "base.html" %}
 
 {% block title %}Sign in · SPACE{% endblock %}
@@ -84,4 +84,11 @@
   </main>
 
 </div>
+{% endblock %}
+
+
+{% block scripts %}
+<script id="firebase-config" type="application/json">{{ firebase_config | tojson }}</script>
+<script id="auth-emulator" type="application/json">{{ auth_emulator_host | tojson }}</script>
+<script type="module" src="{{ url_for('static', filename='js/signin.js') }}"></script>
 {% endblock %}

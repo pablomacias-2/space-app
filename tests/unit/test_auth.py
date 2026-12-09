@@ -83,3 +83,29 @@ def test_signin_page_renders(client):
     assert resp.status_code == 200
     assert b"Welcome back." in resp.data
     assert b'id="signin-form"' in resp.data
+
+
+def test_signin_page_includes_firebase_config(client):
+    resp = client.get("/signin")
+    assert b'id="firebase-config"' in resp.data
+    assert b'"projectId": "demo-space"' in resp.data
+    assert b"js/signin.js" in resp.data
+
+
+def test_signin_redirects_when_already_signed_in(client):
+    with client.session_transaction() as sess:
+        sess["uid"] = "u1"
+    resp = client.get("/signin")
+    assert resp.status_code == 302
+    assert resp.headers["Location"] == "/"
+
+
+def test_keep_me_signed_in_makes_session_permanent(client):
+    with (
+        patch("space.auth.verify_token", return_value=CLAIMS),
+        patch("space.auth.get_db"),
+        patch("space.auth.get_or_create_profile"),
+    ):
+        client.post("/session", json={"idToken": "good", "remember": True})
+    with client.session_transaction() as sess:
+        assert sess.permanent is True
