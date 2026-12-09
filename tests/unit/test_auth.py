@@ -76,3 +76,10 @@ def test_verify_token_uses_firebase_admin():
     get_app.assert_called_once_with("demo-space")
     admin.auth.verify_id_token.assert_called_once_with("tok", app=get_app.return_value)
     assert claims is admin.auth.verify_id_token.return_value
+
+
+def test_signin_page_renders(client):
+    resp = client.get("/signin")
+    assert resp.status_code == 200
+    assert b"Welcome back." in resp.data
+    assert b'id="signin-form"' in resp.data

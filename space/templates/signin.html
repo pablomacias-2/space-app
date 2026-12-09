@@ -1,0 +1,87 @@
+{# Sign-in page, built from the Figma frame "SPACE · Returning user sign in". signin.js (Step 4) makes the form work. #}
+{% extends "base.html" %}
+
+{% block title %}Sign in · SPACE{% endblock %}
+
+{% block body %}
+<div class="auth">
+
+  <section class="auth-brand" aria-label="About SPACE">
+    <p class="logo">SPACE</p>
+    <p class="eyebrow">Your space to learn and work</p>
+    <h1>Big ideas.<br>A little more<br>SPACE.</h1>
+    <p class="lead">SPACE brings your notes, plans, and ideas together, so you can focus on what’s next.</p>
+    <hr>
+    <p class="label">FIVE LETTERS. ENDLESS POSSIBILITIES.</p>
+    <ul class="tiles">
+      <li><img src="{{ url_for('static', filename='icons/study.svg') }}" width="28" height="28" alt=""><strong>S</strong><span>Study</span></li>
+      <li><img src="{{ url_for('static', filename='icons/planning.svg') }}" width="28" height="28" alt=""><strong>P</strong><span>Planning</span></li>
+      <li><img src="{{ url_for('static', filename='icons/assessment.svg') }}" width="28" height="28" alt=""><strong>A</strong><span>Assessment</span></li>
+      <li><img src="{{ url_for('static', filename='icons/comprehension.svg') }}" width="28" height="28" alt=""><strong>C</strong><span>Comprehension</span></li>
+      <li><img src="{{ url_for('static', filename='icons/execution.svg') }}" width="28" height="28" alt=""><strong>E</strong><span>Execution</span></li>
+    </ul>
+    <div class="sync-note">
+      <img src="{{ url_for('static', filename='icons/cloud-sync.svg') }}" width="24" height="24" alt="">
+      <p>
+        <strong>Your notes go where you go.</strong>
+        <span>Synced to the cloud. Ready when you are.</span>
+      </p>
+    </div>
+  </section>
+
+  <main class="auth-form">
+    <p class="auth-switch">
+      <span id="switch-prompt">New to SPACE?</span>
+      <a href="#" id="switch-mode">Create an account</a>
+    </p>
+
+    <div class="auth-card">
+      <h2 id="form-title">Welcome back.</h2>
+      <p class="subtitle muted" id="form-subtitle">A fresh start, right where you left off.</p>
+
+      <form id="signin-form" novalidate>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required minlength="6">
+            <button type="button" class="password-toggle" id="password-toggle" aria-label="Show password" aria-pressed="false">
+              <img src="{{ url_for('static', filename='icons/show-password.svg') }}" width="20" height="20" alt="">
+            </button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="checkbox"><input type="checkbox" id="remember"> Keep me signed in</label>
+          <a href="#" id="forgot-password">Forgot password?</a>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary" id="submit-button">Sign in</button>
+      </form>
+
+      <p class="divider">or continue with</p>
+
+      <button type="button" class="btn btn-secondary" disabled title="Coming soon">
+        <img src="{{ url_for('static', filename='icons/google.svg') }}" width="20" height="20" alt="">Google
+      </button>
+      <button type="button" class="btn btn-secondary" disabled title="Coming soon">
+        <img src="{{ url_for('static', filename='icons/microsoft.svg') }}" width="20" height="20" alt="">Microsoft
+      </button>
+      <button type="button" class="btn btn-secondary" disabled title="Coming soon">
+        <img src="{{ url_for('static', filename='icons/apple.svg') }}" width="20" height="20" alt="">Apple
+      </button>
+
+      <p class="auth-footnote muted">Access SPACE with your preferred account. Google, Microsoft, and Apple are coming soon.</p>
+    </div>
+
+    <p class="auth-legal muted">Privacy Policy &nbsp;&nbsp;·&nbsp;&nbsp; Terms of Service</p>
+  </main>
+
+</div>
+{% endblock %}
