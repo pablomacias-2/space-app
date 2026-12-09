@@ -43,7 +43,7 @@ jobs:
             # Deploy to Cloud Run, running as space-runtime
             - name: Deploy to Cloud Run
               run: |
-                gcloud run deply space \
+                gcloud run deploy space \
                     --image "$IMAGE" \
                     --region "$REGION" \
                     --service-account "space-runtime@$PROJECT.iam.gserviceaccount.com" \
