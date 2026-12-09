@@ -44,3 +44,25 @@ def test_flask_dict_has_expected_keys():
 def test_secure_cookie_only_in_production():
     assert Config(app_env="production").as_flask_dict()["SESSION_COOKIE_SECURE"] is True
     assert Config().as_flask_dict()["SESSION_COOKIE_SECURE"] is False
+
+
+def test_firebase_web_config_defaults_to_demo_values():
+    web = load_config({}).firebase_web_config()
+    assert web == {
+        "apiKey": "demo-api-key",
+        "authDomain": "demo-space.firebaseapp.com",
+        "projectId": "demo-space",
+    }
+
+
+def test_firebase_web_config_from_env():
+    cfg = load_config(
+        {
+            "GOOGLE_CLOUD_PROJECT": "space-prod",
+            "FIREBASE_API_KEY": "key123",
+            "FIREBASE_AUTH_EMULATOR_HOST": "127.0.0.1:9099",
+        }
+    )
+    assert cfg.firebase_web_config()["apiKey"] == "key123"
+    assert cfg.firebase_web_config()["authDomain"] == "space-prod.firebaseapp.com"
+    assert cfg.as_flask_dict()["AUTH_EMULATOR_HOST"] == "127.0.0.1:9099"

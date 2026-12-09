@@ -1,19 +1,11 @@
-<!--Placeholder homepage will be replaced by the Today Plan Later -->
-
-<!doctype html>
-<html lang="en" data-theme="light">
-
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SPACE</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
-</head>
-<body>
-    <main class="center">
-        <h1>SPACE</h1>
-        <p>Study, Planning, Assessment, Comprehension, and Execution</p>
-        <p class="muted">Pipeline is live. Sign in arrives later.</p>
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}SPACE{% endblock %}
+{% block body %}
+<main class="home">
+  <h1>Welcome to SPACE</h1>
+  <p>Signed in as <strong>{{ email }}</strong></p>
+  <form method="post" action="{{ url_for('auth.signout') }}" class="signout-form">
+    <button type="submit" class="btn btn-secondary">Sign out</button>
+  </form>
+</main>
+{% endblock %}
