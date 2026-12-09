@@ -16,13 +16,27 @@ class Config:
     app_env: str = "development"
     secret_key: str = DEV_SECRET_KEY
     firebase_project_id: str = "demo-space"
+    firebase_api_key: str = "demo-api-key"
+    firebase_auth_domain: str = ""
+    auth_emulator_host: str = ""
     testing: bool = False
+
+    def firebase_web_config(self) -> dict:
+        """Settings the browser needs to talk to firebase Auth (not secret)."""
+        auth_domain = self.firebase_auth_domain or f"{self.firebase_project_id}.firebaseapp.com"
+        return {
+            "apiKey": self.firebase_api_key,
+            "authDomain": auth_domain,
+            "projectId": self.firebase_project_id,
+        }
 
     def as_flask_dict(self) -> dict:
         return {
             "APP_ENV": self.app_env,
             "SECRET_KEY": self.secret_key,
             "FIREBASE_PROJECT_ID": self.firebase_project_id,
+            "FIREBASE_WEB_CONFIG": self.firebase_web_config(),
+            "AUTH_EMULATOR_HOST": self.auth_emulator_host,
             "TESTING": self.testing,
             "SESSION_COOKIE_HTTPONLY": True,
             "SESSION_COOKIE_SAMESITE": "Lax",
@@ -43,5 +57,8 @@ def load_config(env: Mapping[str, str] | None = None) -> Config:
         app_env=app_env,
         secret_key=secret_key or DEV_SECRET_KEY,
         firebase_project_id=env.get("GOOGLE_CLOUD_PROJECT", "demo-space"),
+        firebase_api_key=env.get("FIREBASE_API_KEY", "demo-api-key"),
+        firebase_auth_domain=env.get("FIREBASE_AUTH_DOMAIN", ""),
+        auth_emulator_host=env.get("FIREBASE_AUTH_EMULATOR_HOST", ""),
         testing=env.get("TESTING", "") == "1",
     )
