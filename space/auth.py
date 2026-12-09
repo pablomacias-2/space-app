@@ -1,0 +1,75 @@
+"""Sign-in: verify the Firebase ID token from the brower, then keep the user in a Flask session."""
+
+from functools import wraps
+
+from flask import (
+    Blueprint,
+    current_app,
+    jsonify,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
+
+from space.firebase import get_db
+from space.users import get_or_create_profile
+
+auth_bp = Blueprint("auth", __name__)
+
+
+def verify_token(id_token: str, project_id: str) -> dict:
+    """Check a Firebase ID token and return its claims: uid and email"""
+    from firebase_admin import auth as fb_auth
+
+    from space.firebase import get_app
+
+    return fb_auth.verify_id_token(id_token, app=get_app(project_id))
+
+
+def login_required(view):
+    """Send signed-out visitors to the sign-in page."""
+
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        if "uid" not in session:
+            return redirect(url_for("auth.signin"))
+        return view(*args, **kwargs)
+
+    return wrapped
+
+
+@auth_bp.get("/signin")
+def signin():
+    return render_template("signin.html")
+
+
+@auth_bp.post("/session")
+def create_session():
+    """Exchange a Firebase ID token for a signed in Flaks session."""
+    data = request.get_json(silent=True) or {}
+    id_token = data.get("idToken")
+    if not id_token:
+        return jsonify(error="Missing idToken"), 400
+
+    project_id = current_app.config["FIREBASE_PROJECT_ID"]
+    try:
+        claims = verify_token(id_token, project_id)
+    except Exception:
+        return jsonify(error="Invalid or expired sign in"), 401
+
+    uid = claims["uid"]
+    email = claims.get("email", "")
+    get_or_create_profile(get_db(project_id), uid, email)
+
+    session.clear()
+    session["uid"] = uid
+    session["email"] = email
+    return jsonify(redirect=url_for("index"))
+
+
+@auth_bp.post("/signout")
+def signout():
+    session.clear()
+    return redirect(url_for("auth.signin"))

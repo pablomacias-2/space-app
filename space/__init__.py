@@ -2,6 +2,7 @@
 
 from flask import Flask, render_template
 
+from space.auth import auth_bp
 from space.config import Config, load_config
 from space.health import health_bp
 
@@ -13,6 +14,7 @@ def create_app(config: Config | None = None) -> Flask:
     app.config.update(cfg.as_flask_dict())
 
     app.register_blueprint(health_bp)
+    app.register_blueprint(auth_bp)
 
     @app.get("/")
     def index():

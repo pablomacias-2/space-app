@@ -18,16 +18,21 @@ def get_db(project_id: str):
         _db = firestore.Client(project=project_id, credentials=AnonymousCredentials())
 
     else:
-        import firebase_admin
         from firebase_admin import firestore as admin_firestore
 
-        try:
-            app = firebase_admin.get_app()
-        except ValueError:
-            app = firebase_admin.initialize_app(options={"projectId": project_id})
-        _db = admin_firestore.client(app=app)
+        _db = admin_firestore.client(app=get_app(project_id))
 
     return _db
+
+
+def get_app(project_id: str):
+    """Return the Firebase Admin app, initializing it on first use."""
+    import firebase_admin
+
+    try:
+        return firebase_admin.get_app()
+    except ValueError:
+        return firebase_admin.initialize_app(options={"projectId": project_id})
 
 
 def reset_db() -> None:
