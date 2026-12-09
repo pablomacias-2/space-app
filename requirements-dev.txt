@@ -1,0 +1,6 @@
+# Everything in requirements.txt plus testing and linting tools, local dev and CI
+-r requirements.txt
+pytest
+pytest-cov
+pytest-watcher
+ruff

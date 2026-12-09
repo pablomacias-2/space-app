@@ -1,0 +1,47 @@
+"""App settings read from environment variables."""
+
+import os
+from collections.abc import Mapping
+from dataclasses import dataclass
+
+DEV_SECRET_KEY = "dev-only-change-me"
+
+
+class ConfigError(RuntimeError):
+    """Raised when as required setting is missing in production."""
+
+
+@dataclass(frozen=True)
+class Config:
+    app_env: str = "development"
+    secret_key: str = DEV_SECRET_KEY
+    firebase_project_id: str = "demo-space"
+    testing: bool = False
+
+    def as_flask_dict(self) -> dict:
+        return {
+            "APP_ENV": self.app_env,
+            "SECRET_KEY": self.secret_key,
+            "FIREBASE_PROJECT_ID": self.firebase_project_id,
+            "TESTING": self.testing,
+            "SESSION_COOKIE_HTTPONLY": True,
+            "SESSION_COOKIE_SAMESITE": "Lax",
+            "SESSION_COOKIE_SECURE": self.app_env == "production",
+        }
+
+
+def load_config(env: Mapping[str, str] | None = None) -> Config:
+    """Build a Config from environment variables (or a given mapping, for tests)."""
+    env = os.environ if env is None else env
+    app_env = env.get("APP_ENV", "development")
+    secret_key = env.get("SECRET_KEY", "")
+
+    if app_env == "production" and not secret_key:
+        raise ConfigError("SECRET_KEY must be set in production")
+
+    return Config(
+        app_env=app_env,
+        secret_key=secret_key or DEV_SECRET_KEY,
+        firebase_project_id=env.get("GOOGLE_CLOUD_PROJECT", "demo-space"),
+        testing=env.get("TESTING", "") == "1",
+    )
