@@ -1,4 +1,4 @@
-#SPACE deploy: after CI passes on main, build, push, and deploy to Cloud Run
+# SPACE deploy: after CI passes on main, build, push, and deploy to Cloud Run
 name: Deploy
 
 # Run only when the CI workflow finishes on main
@@ -47,12 +47,12 @@ jobs:
                     --image "$IMAGE" \
                     --region "$REGION" \
                     --service-account "space-runtime@$PROJECT.iam.gserviceaccount.com" \
-                    --allow-unautheticated \
-                    --set-env-vars "APP_ENV=production, GOOGLE_CLOUD_PROJECT=$PROJECT,APP_VERSION=${{ github.event.workflow_run.head_sha }},SECRET_KEY=${{ secrets.FLASK_SECRET_KEY }}"
+                    --allow-unauthenticated \
+                    --set-env-vars "APP_ENV=production,GOOGLE_CLOUD_PROJECT=$PROJECT,APP_VERSION=${{ github.event.workflow_run.head_sha }},SECRET_KEY=${{ secrets.FLASK_SECRET_KEY }}"
 
             # Make sure the live app answers
             - name: Check /healthz on the live URL
               run: |
-                URL=$(gcloud run services describe space --region "$REGION" -- format 'value(status.url)')
+                URL=$(gcloud run services describe space --region "$REGION" --format 'value(status.url)')
                 echo "Live at $URL"
-                curl -fs5 "$URL/healthz"
+                curl -fsS "$URL/healthz"
