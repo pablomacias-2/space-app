@@ -134,3 +134,14 @@ ruff format --check .
 - **CI** (`.github/workflows/ci.yml`) runs on every pull request and every push to `dev` and `main`. It has four jobs: Ruff lint, unit tests with the 75% coverage gate, integration tests on the emulators, and a Docker build that must start and answer `/health`.
 - **Deploy** (`.github/workflows/deploy.yml`) runs on pushes to `main`. It builds the Docker image, deploys it to Google Cloud Run, and checks `/health` on the live service.
 - **Branches:** feature branches merge into `dev`, and `dev` merges into `main`.
+
+## AI Usage Statement
+
+I used Claude, an AI assistant made by Anthropic, during the SPACE project in these areas:
+
+- **Design.** Claude helped me turn my Figma "SPACE" prototype into the web interface. It read the Figma file through the Figma connector so the sign-in page and the app shell (sidebar and top bar) match my designs in layout, colors and styling.
+- **Debugging.** Claude helped me diagnose problems with the Docker build, the GitHub Actions pipeline, the Cloud Run deployment, and a timezone bug in how "today" was calculated.
+- **Documentation.** Claude helped me comment the source code and write this README.
+- **Code guidance.** Claude provided guidance and example code, which I used as a reference. I wrote, adapted and integrated the code into my own project, and I wrote most of the tests and ran them myself.
+
+I made all design decisions and scope choices myself, and the requirements came from my own interviews and my earlier project parts (P1–P3). I am responsible for the final submission and can explain how each part works.
