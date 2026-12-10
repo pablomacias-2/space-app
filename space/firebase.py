@@ -1,7 +1,8 @@
-"""Firestore connections: them emulator in dev/CI, real Firestore in production."""
+"""Firestore connections: the emulator in dev/CI, real Firestore in production."""
 
 import os
 
+# One shared client per process, created the first time it's needed
 _db = None
 
 
@@ -11,6 +12,7 @@ def get_db(project_id: str):
     if _db is not None:
         return _db
 
+    # The emulator needs no real credentials; production uses Cloud Run's service account
     if os.environ.get("FIRESTORE_EMULATOR_HOST"):
         from google.auth.credentials import AnonymousCredentials
         from google.cloud import firestore
@@ -36,6 +38,6 @@ def get_app(project_id: str):
 
 
 def reset_db() -> None:
-    """Forget the cached client (used by test)."""
+    """Forget the cached client (used by tests)."""
     global _db
     _db = None

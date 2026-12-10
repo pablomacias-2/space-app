@@ -2,6 +2,7 @@
 
 from space import clock
 
+# Starting settings for new accounts (the Settings page is not built yet)
 DEFAULT_SETTINGS = {"theme": "light", "text_size": "medium", "font": "default"}
 
 

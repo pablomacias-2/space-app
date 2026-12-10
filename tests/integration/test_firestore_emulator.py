@@ -1,3 +1,5 @@
+"""Integration smoke test: write, read, and delete a document in the Firestore emulator."""
+
 import uuid
 
 from space.firebase import get_db

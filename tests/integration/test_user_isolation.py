@@ -1,4 +1,4 @@
-"""Integration test: one user can't see or change another users tasks."""
+"""Integration test: one user can't see or change another user's tasks."""
 
 from space.firebase import get_db
 from tests.integration.helpers import sign_in, sign_up

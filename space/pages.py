@@ -1,9 +1,12 @@
+"""Placeholder pages for sections not built yet: Notes, Focus sessions, and Settings."""
+
 from flask import Blueprint, render_template
 
 from space.auth import login_required
 
 pages_bp = Blueprint("pages", __name__)
 
+# Page key -> (title, description of the planned feature)
 PLACEHOLDERS = {
     "notes": ("Notes", "Write Cornell Style notes and organize them with folders and tags."),
     "focus": ("Focus sessions", "Run focus sessions with timed breaks."),
@@ -12,6 +15,7 @@ PLACEHOLDERS = {
 
 
 def _placeholder(key: str):
+    """Render the shared "Coming soon" page for one section."""
     title, description = PLACEHOLDERS[key]
     return render_template("placeholder.html", title=title, description=description)
 

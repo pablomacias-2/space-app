@@ -1,4 +1,4 @@
-"""Integration test: wuick add , the Today plan, complete and delete, checked in Firestore."""
+"""Integration test: quick add, the Today plan, complete and delete, checked in Firestore."""
 
 from space.firebase import get_db
 from tests.integration.helpers import sign_in, sign_up
