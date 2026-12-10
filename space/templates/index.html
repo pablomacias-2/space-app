@@ -1,11 +1,12 @@
-{% extends "base.html" %}
-{% block title %}SPACE{% endblock %}
-{% block body %}
-<main class="home">
-  <h1>Welcome to SPACE</h1>
-  <p>Signed in as <strong>{{ email }}</strong></p>
-  <form method="post" action="{{ url_for('auth.signout') }}" class="signout-form">
-    <button type="submit" class="btn btn-secondary">Sign out</button>
-  </form>
-</main>
+{# Today page (home). Placeholder until the Today plan (FR5) is built. #}
+{% extends "layout.html" %}
+
+{% block title %}Today · SPACE{% endblock %}
+{% block page_title %}Today{% endblock %}
+
+{% block content %}
+<section class="card empty-state">
+  <h2>Your Today plan</h2>
+  <p class="muted">Tasks due today and overdue will appear here, ordered by deadline and effort.</p>
+</section>
 {% endblock %}

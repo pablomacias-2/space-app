@@ -1,0 +1,60 @@
+{# App shell for signed-in pages, matched to the Figma "Today & activity hub" frame:
+   sidebar navigation, top bar (title, date, account, sign-out), and a content area #}
+{% extends "base.html" %}
+
+{% set nav = [
+  ("/", "Today", "nav-today"),
+  ("/tasks", "Tasks", "nav-tasks"),
+  ("/notes", "Notes", "nav-notes"),
+  ("/focus", "Focus sessions", "nav-focus"),
+] %}
+
+{% block body %}
+<div class="shell">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="/">SPACE</a>
+    <p class="sidebar-label">YOUR WORKSPACE</p>
+
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        {% for path, label, icon in nav %}
+        {% set active = request.path == path or (path != "/" and request.path.startswith(path ~ "/")) %}
+        <li>
+          <a href="{{ path }}" class="nav-link{% if active %} is-active{% endif %}"
+             {% if active %}aria-current="page"{% endif %}>
+            <span class="icon" style="--icon: url('{{ url_for('static', filename='icons/' ~ icon ~ '.svg') }}')" aria-hidden="true"></span>
+            <span>{{ label }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <hr class="sidebar-divider">
+
+    <div class="sidebar-footer">
+      {% set settings_active = request.path.startswith("/settings") %}
+      <a href="/settings" class="sidebar-footer-link{% if settings_active %} is-active{% endif %}"
+         {% if settings_active %}aria-current="page"{% endif %}>Settings</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <h1 class="page-title">{% block page_title %}{% endblock %}</h1>
+      <div class="topbar-right">
+        <span class="topbar-date">{{ today_label }}</span>
+        <span class="topbar-user">{{ session.get("email", "") }}</span>
+        <span class="icon icon-account" style="--icon: url('{{ url_for('static', filename='icons/account.svg') }}')" aria-hidden="true"></span>
+        <form method="post" action="{{ url_for('auth.signout') }}">
+          <button type="submit" class="btn btn-secondary btn-small">Sign out</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}
