@@ -24,12 +24,18 @@ def validate_task(title, due=None, effort=None) -> dict:
         effort = int(effort or 30)
     except ValueError as err:
         raise TaskError("Effort must be a number of minutes.") from err
+    # Effort is in minutes: at least 5, at most 8 hours
     if not 5 <= effort <= 480:
         raise TaskError("Effort must be between 5 and 480 minutes.")
     return {"title": title, "due": due or None, "effort": effort}
 
 
 def parse_quick_add(text: str, today: date | None = None) -> dict:
+    """Turn text like "Read ch 3 tomorrow 45m" into task fields.
+
+    Recognized words: today, tomorrow, a YYYY-MM-DD date, and an effort like 45m or 2h.
+    Everything else becomes the title.
+    """
     today = today or clock.today()
     due, effort, words = None, None, []
     for word in (text or "").split():
@@ -50,6 +56,7 @@ def parse_quick_add(text: str, today: date | None = None) -> dict:
 
 
 def _tasks(db, uid):
+    """This user's task collection. Every task query goes through here, so users stay separate."""
     return db.collection("users").document(uid).collection("tasks")
 
 
@@ -61,7 +68,7 @@ def create_task(db, uid, fields) -> str:
 
 
 def list_tasks(db, uid) -> list[dict]:
-    """All the users task, each with its ID under 'id'."""
+    """All of the user's tasks, each with its ID under 'id'."""
     return [{**snap.to_dict(), "id": snap.id} for snap in _tasks(db, uid).stream()]
 
 

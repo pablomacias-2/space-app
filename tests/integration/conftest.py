@@ -1,4 +1,4 @@
-"""Integration test must run against the emulators, never real Firebase."""
+"""Integration tests must run against the emulators, never real Firebase."""
 
 import os
 
