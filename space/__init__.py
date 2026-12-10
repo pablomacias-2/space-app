@@ -1,10 +1,13 @@
 """SPACE: Study, Planning, Assessment, Comprehension, and Execution."""
 
-from flask import Flask, render_template, session
+from flask import Flask
 
-from space.auth import auth_bp, login_required
+from space import clock
+from space.auth import auth_bp
 from space.config import Config, load_config
 from space.health import health_bp
+from space.pages import pages_bp
+from space.task_views import tasks_bp
 
 
 def create_app(config: Config | None = None) -> Flask:
@@ -15,10 +18,12 @@ def create_app(config: Config | None = None) -> Flask:
 
     app.register_blueprint(health_bp)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(pages_bp)
+    app.register_blueprint(tasks_bp)
 
-    @app.get("/")
-    @login_required
-    def index():
-        return render_template("index.html", email=session.get("email", ""))
+    @app.context_processor
+    def shell_context():
+        day = clock.today()
+        return {"today_label": f"{day:%A, %B} {day.day}"}
 
     return app

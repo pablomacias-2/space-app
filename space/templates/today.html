@@ -1,0 +1,43 @@
+{# Today page: quick add (FR4) and tasks grouped by deadline, then effort (FR5). #}
+{% extends "layout.html" %}
+
+{% block title %}Today · SPACE{% endblock %}
+{% block page_title %}Today{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>Quick add</h2>
+  <form method="post" action="/tasks/quick" class="quick-add">
+    <input type="text" name="text" placeholder="Read chapter 12 tomorrow 45m" required>
+    <button type="submit" class="btn btn-primary">+ Add</button>
+  </form>
+  <p class="muted hint">Use “today”, “tomorrow”, or a date like 2026-12-12, and an effort like 30m or 1h.</p>
+</section>
+
+<section class="card">
+  <h2>Today’s plan</h2>
+  <p class="muted hint">Ordered by deadline and effort.</p>
+  {% for key, label in [("overdue", "Overdue"), ("today", "Due today"), ("upcoming", "Coming up"),
+                        ("no_date", "No due date"), ("done", "Done")] %}
+    {% if plan[key] %}
+    <h3 class="group">{{ label }}</h3>
+    <ul class="task-list">
+      {% for task in plan[key] %}
+      <li class="task{% if task.done %} is-done{% endif %}">
+        <form method="post" action="/tasks/{{ task.id }}/toggle">
+          <button type="submit" class="check" aria-label="Toggle {{ task.title }}">{{ "✓" if task.done }}</button>
+        </form>
+        <span class="task-title">{{ task.title }}</span>
+        <span class="muted">{{ task.due or "" }}</span>
+        <span class="muted">{{ task.effort }} min</span>
+        <form method="post" action="/tasks/{{ task.id }}/delete">
+          <button type="submit" class="link-button">Delete</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  {% endfor %}
+  {% if not plan.values() | select | list %}<p class="muted">No tasks yet. Add one above.</p>{% endif %}
+</section>
+{% endblock %}
