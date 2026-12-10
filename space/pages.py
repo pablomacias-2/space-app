@@ -5,7 +5,6 @@ from space.auth import login_required
 pages_bp = Blueprint("pages", __name__)
 
 PLACEHOLDERS = {
-    "tasks": ("Tasks", "Add, edit, and complete tasks with due dates and effort."),
     "notes": ("Notes", "Write Cornell Style notes and organize them with folders and tags."),
     "focus": ("Focus sessions", "Run focus sessions with timed breaks."),
     "settings": ("Settings", "Choose your theme, text size, and font."),
@@ -15,12 +14,6 @@ PLACEHOLDERS = {
 def _placeholder(key: str):
     title, description = PLACEHOLDERS[key]
     return render_template("placeholder.html", title=title, description=description)
-
-
-@pages_bp.get("/tasks")
-@login_required
-def tasks():
-    return _placeholder("tasks")
 
 
 @pages_bp.get("/notes")

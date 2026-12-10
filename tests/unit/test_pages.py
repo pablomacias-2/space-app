@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import pytest
 
-PAGES = ["/tasks", "/notes", "/focus", "/settings"]
+PAGES = ["/notes", "/focus", "/settings"]
 
 
 def _sign_in(client):
@@ -34,7 +34,7 @@ def test_current_page_is_marked_active_in_the_sidebar(client):
     _sign_in(client)
     html = client.get("/notes").get_data(as_text=True)
     assert 'href="/notes" class="nav-link is-active"' in html
-    assert 'href="/tasks" class="nav-link"' in html
+    assert 'href="/focus" class="nav-link"' in html
 
 
 def test_settings_link_is_active_on_settings_page(client):

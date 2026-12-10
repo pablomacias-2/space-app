@@ -43,7 +43,7 @@ def login_required(view):
 @auth_bp.get("/signin")
 def signin():
     if "uid" in session:
-        return redirect(url_for("index"))
+        return redirect(url_for("tasks.today"))
     return render_template(
         "signin.html",
         firebase_config=current_app.config["FIREBASE_WEB_CONFIG"],
@@ -73,7 +73,7 @@ def create_session():
     session.permanent = bool(data.get("remember"))
     session["uid"] = uid
     session["email"] = email
-    return jsonify(redirect=url_for("index"))
+    return jsonify(redirect=url_for("tasks.today"))
 
 
 @auth_bp.post("/signout")
