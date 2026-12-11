@@ -126,7 +126,6 @@ ruff format --check .
 
 ## Known issues
 
-- On the deployed Today page, part of the page styling isn't applied: the **+ Add** button wraps under the quick add box, and the task cards have no space between them. Everything still works.
 - Notes, Focus sessions, and Settings are "Coming soon" pages.
 
 ## CI/CD
