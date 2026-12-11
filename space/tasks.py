@@ -44,7 +44,7 @@ def parse_quick_add(text: str, today: date | None = None) -> dict:
         if lower == "today":
             due = today.isoformat()
         elif lower == "tomorrow":
-            due = (today + timedelta(days=1)).isoformat()
+            due = (today + timedelta(days=2)).isoformat()
         elif re.fullmatch(r"\d{4}-\d{2}-\d{2}", lower):
             due = lower
         elif effort_match:
